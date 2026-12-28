@@ -8,147 +8,251 @@
 
 <h1 align="center">Clippy Pet 📎</h1>
 
-<p align="center"><strong>It looks like you're writing code. Would you like a paperclip to watch?</strong><br>
-An <em>unofficial</em> animated paperclip pet for the ChatGPT desktop app and Codex CLI.<br>
-Nine animation states · sixteen look directions · one-line install on every Unix.</p>
+<p align="center"><strong>It looks like you're writing code. Would you like a paperclip to watch?</strong></p>
 
-<p align="center">
-  <a href="https://the-vibey-project.github.io/clippy-pet/"><img alt="Docs" src="https://img.shields.io/badge/docs-the--vibey--project.github.io%2Fclippy--pet-2b3a55"></a>
-  <a href="https://github.com/adammatthewsteinberger/clippy-pet/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/adammatthewsteinberger/clippy-pet?include_prereleases&sort=semver"></a>
-  <a href="https://github.com/adammatthewsteinberger/clippy-pet/actions/workflows/validate.yml"><img alt="Validate" src="https://github.com/adammatthewsteinberger/clippy-pet/actions/workflows/validate.yml/badge.svg"></a>
-  <a href="https://github.com/adammatthewsteinberger/clippy-pet/actions/workflows/packaging-ci.yml"><img alt="Packaging CI" src="https://github.com/adammatthewsteinberger/clippy-pet/actions/workflows/packaging-ci.yml/badge.svg"></a>
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg"></a>
-</p>
+Codex can work for minutes at a time, and you want to know when it needs you. Clippy Pet shows you.
+It runs while Codex works, waits when Codex is blocked on you, and winces when a run fails.
+
+Clippy Pet is an **unofficial** animated paperclip pet for the ChatGPT desktop app and the Codex CLI.
+It is free, open source and made of two files: a small JSON file and an image.
+
+## Install it with one command
+
+Use this on macOS, Linux or another Unix system. It needs `curl`, `tar` and either `sha256sum` or
+`shasum`.
 
 ```sh
 curl -fsSL https://the-vibey-project.github.io/clippy-pet/install.sh | sh
 ```
 
-Then pick it: **ChatGPT desktop app → Settings → Pets → Clippy Pet**, or `/pets clippy-pet` in the Codex CLI. That command downloads one 1.5 MB tarball, checks its SHA-256, and copies two files into `~/.codex/pets/clippy-pet/`. No `sudo`, no background process, nothing phones home. [Read the script.](https://the-vibey-project.github.io/clippy-pet/packages/curl/)
+If it stops with `could not resolve a release tag`, the site is still serving an older script. Name
+the release yourself:
 
-## What you get
+```sh
+curl -fsSL https://the-vibey-project.github.io/clippy-pet/install.sh \
+  | CLIPPY_PET_VERSION=v1.1.0 sh
+```
 
-- **Nine animations** that loop cleanly: idle, waving, jumping, running (right / left / toward you), failed, waiting, review.
-- **Sixteen look directions** in 22.5° steps so the eyes follow your pointer (v2 pet contract).
-- **Installers, honestly labelled**: one-liner, macOS `.dmg` / `.pkg` / `.app`, Linux `.deb` / `.rpm` / `.apk` / Arch, reproducible tarballs; a [status matrix](https://the-vibey-project.github.io/clippy-pet/packages/) that says which package managers are live and which are still planned.
-- **The receipts**: a validator, blind direction QA (11/14 pairs clean, warnings published), semantic review (13/16 pass), continuity and chroma reports, all in [`qa/`](qa/) and explained on the [QA page](https://the-vibey-project.github.io/clippy-pet/how-it-works/qa/).
-- **Releases you can verify**: every `SHA256SUMS` is signed keylessly with cosign, every asset in it carries a build-provenance attestation (the macOS installers are not covered yet), and tarballs are reproducible. [Check them yourself](https://the-vibey-project.github.io/clippy-pet/packages/verify/), or read [how the pipeline works](https://the-vibey-project.github.io/clippy-pet/blog/shipping-two-files-like-they-matter/).
-- **Remixable source** under MIT: per-state frames in [`source/frames/`](source/frames/), plus a payload-agnostic packaging pipeline you can fork to ship your own pet.
+Then pick the pet:
 
-## Meet Clippy Pet
+- **ChatGPT desktop app:** open **Settings → Pets → Clippy Pet**. If it is not listed, restart the app.
+- **Codex CLI:** type `/pets clippy-pet`. Your terminal must be able to
+  [draw images](docs/get-started/select.md).
 
-| idle | running-right | running-left | waving | jumping |
-|:-:|:-:|:-:|:-:|:-:|
-| ![idle](qa/previews/idle.gif) | ![running-right](qa/previews/running-right.gif) | ![running-left](qa/previews/running-left.gif) | ![waving](qa/previews/waving.gif) | ![jumping](qa/previews/jumping.gif) |
-| **failed** | **waiting** | **running** | **review** | 16 look directions |
-| ![failed](qa/previews/failed.gif) | ![waiting](qa/previews/waiting.gif) | ![running](qa/previews/running.gif) | ![review](qa/previews/review.gif) | <a href="qa/look-directions.png"><img src="qa/look-directions.png" width="160" alt="look directions"></a> |
+The script downloads one 1.6 MB archive and checks its SHA-256 checksum. Then it copies the two files
+into `~/.codex/pets/clippy-pet/`. It needs no `sudo`, starts no background process and sends nothing
+home. You can [read the script](scripts/install.sh) first, or
+[what it does step by step](docs/packages/curl.md).
+
+[![Release](https://img.shields.io/github/v/release/the-vibey-project/clippy-pet?include_prereleases&sort=semver)](https://github.com/the-vibey-project/clippy-pet/releases/latest)
+[![Validate](https://github.com/the-vibey-project/clippy-pet/actions/workflows/validate.yml/badge.svg)](https://github.com/the-vibey-project/clippy-pet/actions/workflows/validate.yml)
+[![Packaging CI](https://github.com/the-vibey-project/clippy-pet/actions/workflows/packaging-ci.yml/badge.svg)](https://github.com/the-vibey-project/clippy-pet/actions/workflows/packaging-ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+## What each animation means
+
+There are nine animations, and each one loops cleanly. The app decides when to play them.
+
+| Animation | When you see it |
+|:-:|---|
+| <img src="qa/previews/idle.gif" width="72" alt="Clippy Pet breathing"><br>idle | Nothing is running |
+| <img src="qa/previews/running-right.gif" width="72" alt="Clippy Pet running right"><br>running-right | Codex is working |
+| <img src="qa/previews/running-left.gif" width="72" alt="Clippy Pet running left"><br>running-left | Codex is working |
+| <img src="qa/previews/running.gif" width="72" alt="Clippy Pet running toward you"><br>running | Codex is working |
+| <img src="qa/previews/review.gif" width="72" alt="Clippy Pet reading"><br>review | Codex is reading a diff |
+| <img src="qa/previews/waiting.gif" width="72" alt="Clippy Pet waiting"><br>waiting | Codex needs you |
+| <img src="qa/previews/failed.gif" width="72" alt="Clippy Pet wincing"><br>failed | A run hit an error |
+| <img src="qa/previews/jumping.gif" width="72" alt="Clippy Pet jumping"><br>jumping | Something went well |
+| <img src="qa/previews/waving.gif" width="72" alt="Clippy Pet waving"><br>waving | Hello or goodbye |
+
+The eyes also follow your pointer. They have [sixteen look directions](qa/look-directions.png), one
+every 22.5°.
 
 <details>
-<summary><strong>The whole atlas (contact sheet)</strong></summary>
+<summary><strong>See every frame on one sheet</strong></summary>
 
 ![Clippy Pet animation contact sheet](qa/contact-sheet.png)
 
-Rows: idle, running-right, running-left, waving, jumping, failed, waiting, running, review, look 000–157.5°, look 180–337.5°. 1536×2288 WebP, 8 columns × 11 rows of 192×208 cells.
+The rows are idle, running-right, running-left, waving, jumping, failed, waiting, running and review.
+The last two rows are the look directions: 000 to 157.5°, then 180 to 337.5°. The image is a WebP of
+1536×2288 pixels, with 8 columns and 11 rows of 192×208 cells.
 </details>
 
-## Install another way
+## Other ways to install
 
-<details>
-<summary><strong>macOS</strong> — .dmg with a no-admin app and a system .pkg</summary>
+The macOS, Linux and web files are attached to the
+[latest release](https://github.com/the-vibey-project/clippy-pet/releases/latest). In the names below,
+replace `<version>` with the release number, such as `1.1.0`.
 
-Download `Clippy-Pet-<version>.dmg` from the [latest release](https://github.com/adammatthewsteinberger/clippy-pet/releases/latest). Double-click **Install Clippy Pet.app** (your user only, no admin) or **Clippy-Pet-\<version\>.pkg** (all users). Or `sudo installer -pkg Clippy-Pet-<version>.pkg -target /`. Builds are ad-hoc signed until Apple notarization is enabled, so Gatekeeper wants a right-click → Open. Homebrew/MacPorts: planned. [Details](https://the-vibey-project.github.io/clippy-pet/packages/macos/)
-</details>
+### macOS: a disk image
 
-<details>
-<summary><strong>Linux</strong> — .deb / .rpm / .apk / Arch</summary>
+1. Download `Clippy-Pet-<version>.dmg` and open it.
+2. For your user only, open **Install Clippy Pet.app**. It needs no administrator password.
+3. For a system-wide install, open **Clippy-Pet-\<version\>.pkg** instead. Other users then run
+   `clippy-pet install` once each.
+
+macOS will warn you, because Apple has not notarized these builds yet. Right-click the file and choose
+**Open**, or allow it under **System Settings → Privacy & Security**. The one-command install avoids
+the warning. The [macOS page](docs/packages/macos.md) has the details, including a terminal command
+for the `.pkg`.
+
+### Linux: a native package
+
+Debian and Ubuntu:
 
 ```sh
-sudo apt install ./clippy-pet_<version>_all.deb              # Debian, Ubuntu…
-sudo dnf install ./clippy-pet-<version>-1.noarch.rpm         # Fedora, RHEL; zypper on openSUSE
-sudo apk add --allow-untrusted ./clippy-pet_<version>_noarch.apk
+sudo apt install ./clippy-pet_<version>_all.deb
+```
+
+Fedora and RHEL (on openSUSE, use `zypper` in place of `dnf`):
+
+```sh
+sudo dnf install ./clippy-pet-<version>-1.noarch.rpm
+```
+
+Alpine:
+
+```sh
+sudo apk add --allow-untrusted \
+  ./clippy-pet_<version>_noarch.apk
+```
+
+Arch:
+
+```sh
 sudo pacman -U ./clippy-pet-<version>-1-any.pkg.tar.zst
-clippy-pet install                                           # copies the pet into *your* ~/.codex
 ```
 
-Flatpak, Snap, AUR, COPR: planned; AppImage and Nix are built or checked in CI but not yet released. [Details](https://the-vibey-project.github.io/clippy-pet/packages/linux/)
-</details>
-
-<details>
-<summary><strong>From a checkout, or by hand</strong></summary>
+Then copy the pet into your own `~/.codex`, because a package cannot write to your home folder:
 
 ```sh
-git clone https://github.com/adammatthewsteinberger/clippy-pet && ./clippy-pet/scripts/install.sh
+clippy-pet install
 ```
 
-Or copy `pet.json` and `spritesheet.webp` into `${CODEX_HOME:-$HOME/.codex}/pets/clippy-pet/`. That's all any installer does.
-</details>
+These packages also add a login entry. It runs `clippy-pet sync`, which puts the pet back if it is
+missing and never overwrites it. The [Linux page](docs/packages/linux.md#about-the-autostart-entry)
+shows how to turn it off.
 
-<details>
-<summary><strong>ChatGPT on the web</strong> — upload the v1 sheet</summary>
+### From a copy of the repository
 
-The web uploader takes the older nine-row v1 layout. Grab `spritesheet-v1.webp` from the [latest release](https://github.com/adammatthewsteinberger/clippy-pet/releases/latest) (or `make v1`) and upload it under Settings → Personalization → Pet. All animations, no pointer tracking. [Details](https://the-vibey-project.github.io/clippy-pet/get-started/select/)
-</details>
+```sh
+git clone https://github.com/the-vibey-project/clippy-pet
+./clippy-pet/scripts/install.sh
+```
 
-Full guide, per-OS tabs, troubleshooting, and verification (SHA256SUMS, cosign, attestations): **[the-vibey-project.github.io/clippy-pet](https://the-vibey-project.github.io/clippy-pet/)**.
+### By hand, including on Windows
+
+There is no Windows installer. On any system, you can copy `pet.json` and `spritesheet.webp` into
+`${CODEX_HOME:-$HOME/.codex}/pets/clippy-pet/`. Every installer ends with that same copy.
+
+### ChatGPT on the web
+
+The web version takes an older image layout, called v1.
+
+1. Download `spritesheet-v1.webp` from the latest release, or build it with `make v1`.
+2. Upload it under **Settings → Personalization → Pet**.
+
+You get all nine animations. The eyes do not follow your pointer, because v1 has no look directions.
+
+### Not available yet
+
+Homebrew, MacPorts, Flatpak, Snap, AUR, COPR and an apt repository are planned. AppImage and Nix are
+built or checked in CI, but no release includes them yet. The
+[package manager list](docs/packages/managers.md) gives the status of each one.
+
+## Remove it
+
+After the one-command install or a copy by hand, delete the folder:
+
+```sh
+rm -rf "${CODEX_HOME:-$HOME/.codex}/pets/clippy-pet"
+```
+
+If you used a Linux package or the macOS `.pkg`, run `clippy-pet uninstall`. Then
+[remove the package too](docs/get-started/uninstall.md). On Linux, the login entry would otherwise put
+the pet back.
+
+## Check what you downloaded
+
+- **Checksums are signed.** The release workflow signs each `SHA256SUMS` file with cosign, a signing
+  tool. No long-lived key is involved.
+- **Builds are traceable.** Every file in that list has an attestation, a signed record of the
+  workflow that built it.
+- **Archives are reproducible.** Building the same tag again gives the same bytes.
+- **The macOS installers are not covered yet.** The `.dmg` and `.pkg` are missing from the checksums
+  and attestations.
+
+[Verify downloads](docs/packages/verify.md) has the commands.
+[Shipping two files like they matter](docs/blog/posts/2026-09-30-shipping-two-files-like-they-matter.md)
+explains each step of the release, so you can copy it.
+
+## How the art was tested, and where it falls short
+
+A validator checks the files on every pull request. The look directions were also tested blind, with
+the labels hidden:
+
+- **Blind test:** 11 of 14 pairs passed.
+- **Labelled review:** 13 of 16 frames passed, and 3 got a warning.
+
+Four frames were then retouched. In a separate blind recheck, correct answers on those four rose from
+10 of 16 to 13 of 16. The first two tests have not been repeated on the new art.
+
+Two problems remain at small sizes. At 64 pixels, most of the upward looks read as level. On dark
+terminals, the eyebrows disappear.
+
+The [QA page](docs/how-it-works/qa.md) explains every number, and the raw reports are in [`qa/`](qa/).
 
 ## Make your own pet
 
-The frames, the atlas layout, the validator, and the entire installer/packaging pipeline are reusable. Recolour Clippy Pet or hatch something that isn't a paperclip, then post it in [Show and tell](https://github.com/adammatthewsteinberger/clippy-pet/discussions/categories/show-and-tell). Guide: [Make your own](https://the-vibey-project.github.io/clippy-pet/make/).
+You can reuse all of this under the MIT license: the [frames](source/frames/), the image layout, the
+validator and the installers. [Make your own pet](docs/make/index.md) shows how to recolor Clippy Pet
+or start from nothing. Then post yours in
+[Show and tell](https://github.com/the-vibey-project/clippy-pet/discussions/categories/show-and-tell).
 
-## FAQ
-
-**Is this official?** No. Not Microsoft's, not OpenAI's. It implements OpenAI's documented pet file format as a third party, and the paperclip artwork is original. See [NOTICE.md](NOTICE.md).
-
-**Does it run anything in the background?** No. It's a JSON file and an image. The optional Linux login-time `sync` only installs the pet when it is missing (it never overwrites), and `clippy-pet autostart disable` removes the per-user entry (see the [Linux page](https://the-vibey-project.github.io/clippy-pet/packages/linux/) for the system-wide one).
-
-**Why don't the eyes move on the web?** Web upload uses the v1 layout, which has no look-direction rows. Desktop app and CLI use v2 and track the pointer.
-
-**Why does macOS warn me?** Builds aren't Apple-notarized yet. Right-click → Open, or use the one-liner. Tracked on the [roadmap](https://the-vibey-project.github.io/clippy-pet/project/roadmap/).
-
-**Where's Homebrew / Nix / AUR / apt repo?** Drafted, not published (Nix and AppImage are the furthest along: `flake.nix` is on `develop`, AppImages are built in CI). The [package managers page](https://the-vibey-project.github.io/clippy-pet/packages/managers/) is the truthful status board.
-
-**Can I uninstall cleanly?** `clippy-pet uninstall` (or delete the directory). Nothing else was written.
-
-## Validate
+To check your files, run the validator from the repository:
 
 ```sh
 python3 -m venv .venv && . .venv/bin/activate
 python3 -m pip install -r requirements-dev.txt
-make validate      # manifest, contract version, 1536×2288, alpha, path safety, per-cell occupancy
+make validate
 ```
 
-## Pick your way in
+The QA page lists [everything it checks](docs/how-it-works/qa.md#the-validator).
 
-Clippy Pet is small enough to read in an afternoon, and every part of it has a first task waiting:
+## Get help or contribute
 
-| If you like… | Start here |
-|---|---|
-| Pixel art | A blind recheck found the up-looking frames read as level at 64 px, and the eyebrows vanish on dark terminals ([evidence](https://the-vibey-project.github.io/clippy-pet/how-it-works/qa/)). Fix one frame, check it with `scripts/preview-at-size.py`, run `make validate`, attach before/after images. |
-| Packaging | Homebrew, AUR, Flatpak and more are drafted but *planned*; AppImage and Nix already build or check in CI and ship with the next release. If you live in one of those ecosystems, you're the reviewer it needs. [Status board](https://the-vibey-project.github.io/clippy-pet/packages/managers/) |
-| Shell and CI | One POSIX `sh` CLI, shellcheck-clean, tested under dash, bash, BusyBox ash and macOS `/bin/sh`. The release workflow is readable top to bottom. |
-| Writing | Every docs page has an edit pencil. A clearer sentence counts. |
-| Your own pet | Fork the frames and pipeline, then post the result in [Show and tell](https://github.com/adammatthewsteinberger/clippy-pet/discussions/categories/show-and-tell). |
+- **Something is broken:** see [troubleshooting](docs/get-started/troubleshooting.md), then
+  [open an issue](https://github.com/the-vibey-project/clippy-pet/issues/new/choose).
+- **You have a question:** ask in
+  [Discussions](https://github.com/the-vibey-project/clippy-pet/discussions).
+- **You found a security problem:** report it privately, as [SECURITY.md](SECURITY.md) describes.
+- **You want to change something:** [CONTRIBUTING.md](CONTRIBUTING.md) covers setup, branches and pull
+  requests. [Build it with us](docs/index.md#build-it-with-us) lists open problems. The
+  [code of conduct](CODE_OF_CONDUCT.md) applies everywhere.
 
-Browse [good first issues](https://github.com/adammatthewsteinberger/clippy-pet/labels/good%20first%20issue), or ask in [Discussions](https://github.com/adammatthewsteinberger/clippy-pet/discussions) before starting something large.
+The [documentation site](https://the-vibey-project.github.io/clippy-pet/) is published from `main`, so
+it can be older than the pages in this repository.
 
-## Contributing & community
+## Who makes it
 
-GitFlow: `develop` is the default branch; `main` is release-only; tags on `main` build releases. Read [CONTRIBUTING.md](CONTRIBUTING.md), be kind per [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), ask in [Discussions](https://github.com/adammatthewsteinberger/clippy-pet/discussions), report bugs in [Issues](https://github.com/adammatthewsteinberger/clippy-pet/issues/new/choose), and report vulnerabilities privately per [SECURITY.md](SECURITY.md). Docs preview: `pip install -r docs/requirements.txt && make docs-serve`.
+[Adam Matthew Steinberger](docs/project/author.md) maintains Clippy Pet. He is a staff software
+engineer in Greenville, SC, and he also takes a few fixed-scope contracts. That page lists them, along
+with who he works with and how to reach him.
 
-## Related projects
+He also makes [vibey](https://github.com/the-vibey-project/vibey), a free and open-source AI principal
+software engineer: a copilot for your Claude Code or Codex session.
 
-- **[vibey](https://github.com/the-vibey-project/vibey)** — the maintainer's larger open-source project: a conductor that carries a change from spec to review across several AI coding agents, with an append-only PostgreSQL ledger so a crashed agent's work is picked up, not lost. MIT; `pip install vibey-engine`. [Docs](https://the-vibey-project.github.io/vibey/main/) · [contribute](https://github.com/the-vibey-project/vibey/blob/develop/CONTRIBUTING.md)
-- **[Shipping two files like they matter](https://the-vibey-project.github.io/clippy-pet/blog/shipping-two-files-like-they-matter/)** — this repo's release pipeline (guard job, reproducible tarballs, signed checksums, attestations), one guarantee at a time, written so you can copy it
+## License and trademarks
 
-## About the maintainer
+Copyright © 2026 [Adam Matthew Steinberger](https://vibewithadam.matthewsteinberger.com). Original
+project contributions are under the [MIT license](LICENSE). [AUTHORS.md](AUTHORS.md) lists the authors.
 
-Clippy Pet is maintained by [Adam Matthew Steinberger](https://the-vibey-project.github.io/clippy-pet/project/author/), a staff software engineer who builds AI platforms, identity governance and release pipelines for regulated teams. Outside the project he takes a small number of fixed-scope engagements (AI security reviews, RAG chatbots, LLM cost and policy gateways, Okta and Entra ID governance, SOC 2 readiness), each started from a written intake and closed with a handoff your team can run. [Catalogue](https://github.com/adammatthewsteinberger/resume/blob/HEAD/SERVICES.md) · [résumé](https://github.com/adammatthewsteinberger/resume) · [email](mailto:adam@matthewsteinberger.com). He works with FOSS developers first, then freelancers, universities and academia, governments and militaries, non-profit orgs and industry teams ([who and how](https://the-vibey-project.github.io/clippy-pet/project/author/#who-he-works-with)). Project support stays in public [Discussions](https://github.com/adammatthewsteinberger/clippy-pet/discussions) for everyone.
+**Clippy Pet is not affiliated with or endorsed by Microsoft or OpenAI.** It is a third-party pet that
+follows OpenAI's documented pet file format, and the paperclip artwork is original.
 
-## License & notice
-
-Copyright © 2026 [Adam Matthew Steinberger](https://vibewithadam.matthewsteinberger.com). Original project contributions are [MIT](LICENSE) licensed; see [AUTHORS.md](AUTHORS.md). **Clippy Pet is not affiliated with or endorsed by Microsoft or OpenAI**; "Clippy", "Clippit", "Office", and "Microsoft" may be trademarks of Microsoft Corporation, and the MIT license grants no rights to them. Read [NOTICE.md](NOTICE.md) before redistributing or using commercially.
-
-<p align="center"><sub>Made in Greenville, SC by an engineer who thinks a good disclaimer is a feature. <a href="https://the-vibey-project.github.io/clippy-pet/project/author/">About the maintainer</a></sub></p>
+"Clippy", "Clippit", "Office" and "Microsoft" may be trademarks of Microsoft Corporation. The MIT
+license grants no rights to them. Read [NOTICE.md](NOTICE.md) before you redistribute Clippy Pet or use
+it commercially.
 
 ---
 
