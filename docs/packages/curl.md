@@ -19,7 +19,7 @@ curl -fsSL https://the-vibey-project.github.io/clippy-pet/install.sh | sh
 
 **Remote mode.** Otherwise it:
 
-1. Resolves the latest release by reading the `Location:` header of `https://github.com/adammatthewsteinberger/clippy-pet/releases/latest` (no API calls, no rate limits). Set `CLIPPY_PET_VERSION=v1.1.0` to pin.
+1. Resolves the latest release by reading the `Location:` header of `https://github.com/the-vibey-project/clippy-pet/releases/latest` (no API calls, no rate limits). Set `CLIPPY_PET_VERSION=v1.1.0` to pin.
 2. Downloads `clippy-pet-<version>.tar.gz` **and** `SHA256SUMS` from that GitHub Release into a temporary directory.
 3. Verifies the tarball's SHA-256 against `SHA256SUMS` using `sha256sum` or `shasum -a 256`, and aborts on mismatch. If neither tool is installed, it stops and names them rather than installing unverified (see `--skip-verify` below).
 4. Extracts it and runs `bin/clippy-pet install "$@"`, forwarding any flags you passed after `--`.
