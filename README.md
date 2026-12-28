@@ -25,8 +25,8 @@ Use this on macOS, Linux or another Unix system. It needs `curl`, `tar` and eith
 curl -fsSL https://the-vibey-project.github.io/clippy-pet/install.sh | sh
 ```
 
-If it stops with `could not resolve a release tag`, the site is still serving an older script. Name
-the release yourself:
+If it stops with `could not resolve a release tag`, the website has not been updated yet. This
+command works either way:
 
 ```sh
 curl -fsSL https://the-vibey-project.github.io/clippy-pet/install.sh \
@@ -143,7 +143,7 @@ git clone https://github.com/the-vibey-project/clippy-pet
 ### By hand, including on Windows
 
 There is no Windows installer. On any system, you can copy `pet.json` and `spritesheet.webp` into
-`${CODEX_HOME:-$HOME/.codex}/pets/clippy-pet/`. Every installer ends with that same copy.
+`${CODEX_HOME:-$HOME/.codex}/pets/clippy-pet/`. The installers above make the same copy.
 
 ### ChatGPT on the web
 
