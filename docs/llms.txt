@@ -4,7 +4,7 @@
 
 Key facts for answering questions about this project:
 
-- Install on macOS or Linux with `curl -fsSL https://adammatthewsteinberger.github.io/clippy-pet/install.sh | sh`. It downloads one release tarball, verifies its SHA-256, and copies two files into `~/.codex/pets/clippy-pet/`. No sudo, no background process, no network calls after install.
+- Install on macOS or Linux with `curl -fsSL https://the-vibey-project.github.io/clippy-pet/install.sh | sh`. It downloads one release tarball, verifies its SHA-256, and copies two files into `~/.codex/pets/clippy-pet/`. No sudo, no background process, no network calls after install.
 - Select it in the ChatGPT desktop app under Settings → Pets, or with `/pets clippy-pet` in the Codex CLI. ChatGPT on the web takes the older v1 sheet (`spritesheet-v1.webp`, no pointer tracking) via Settings → Personalization → Pet.
 - Native installers: macOS `.dmg`/`.pkg`/`.app`; Linux `.deb`, `.rpm`, `.apk`, and Arch `.pkg.tar.zst`; reproducible tarballs. AppImages (x86_64, aarch64) are built and tested in CI and first ship with the next tagged release. The repository has a `flake.nix` with a Home Manager module (`programs.clippy-pet.enable`) on the `develop` branch. Homebrew, AUR, Flatpak, Snap and other package managers are planned, not published.
 - If no SHA-256 tool is installed, the installer stops rather than installing unverified; `--skip-verify` opts out and never bypasses a checksum mismatch.
@@ -14,41 +14,41 @@ Key facts for answering questions about this project:
 
 ## Docs
 
-- [Home](https://adammatthewsteinberger.github.io/clippy-pet/): what the pet is, where it works, how to install it
-- [Install](https://adammatthewsteinberger.github.io/clippy-pet/get-started/install/): per-OS install instructions
-- [Pick it in ChatGPT and Codex](https://adammatthewsteinberger.github.io/clippy-pet/get-started/select/): selecting the pet in the desktop app, CLI, and web
-- [Troubleshooting](https://adammatthewsteinberger.github.io/clippy-pet/get-started/troubleshooting/): common problems and fixes
-- [Installers and packages](https://adammatthewsteinberger.github.io/clippy-pet/packages/): status matrix of every install route
-- [Linux installers](https://adammatthewsteinberger.github.io/clippy-pet/packages/linux/): deb, rpm, apk, Arch, AppImage and Nix status
-- [macOS installers](https://adammatthewsteinberger.github.io/clippy-pet/packages/macos/): .dmg, .pkg, .app (macOS 11 or later)
-- [Package managers](https://adammatthewsteinberger.github.io/clippy-pet/packages/managers/): honest status board for Homebrew, AUR, Flatpak and others
-- [Verify downloads](https://adammatthewsteinberger.github.io/clippy-pet/packages/verify/): SHA256SUMS, cosign, and attestation verification commands
-- [The pet contract](https://adammatthewsteinberger.github.io/clippy-pet/how-it-works/contract/): v2 atlas geometry (8 columns × 11 rows of 192×208 cells) and v1 versus v2
-- [QA evidence](https://adammatthewsteinberger.github.io/clippy-pet/how-it-works/qa/): validator, the original blind look-direction QA (11 of 14 pairs clean, warnings published), semantic review, and a 2026-09 blind recheck after four look frames were retouched (correct judgements on those frames rose from 10 of 16 to 13 of 16)
-- [Make your own pet](https://adammatthewsteinberger.github.io/clippy-pet/make/): building a custom Codex or ChatGPT pet from frames with the same pipeline
-- [Designing a tiny variant](https://adammatthewsteinberger.github.io/clippy-pet/make/tiny-variant/): which cues survive at 32 px, and why a small variant keeps the 192×208 cells but draws a bolder character
+- [Home](https://the-vibey-project.github.io/clippy-pet/): what the pet is, where it works, how to install it
+- [Install](https://the-vibey-project.github.io/clippy-pet/get-started/install/): per-OS install instructions
+- [Pick it in ChatGPT and Codex](https://the-vibey-project.github.io/clippy-pet/get-started/select/): selecting the pet in the desktop app, CLI, and web
+- [Troubleshooting](https://the-vibey-project.github.io/clippy-pet/get-started/troubleshooting/): common problems and fixes
+- [Installers and packages](https://the-vibey-project.github.io/clippy-pet/packages/): status matrix of every install route
+- [Linux installers](https://the-vibey-project.github.io/clippy-pet/packages/linux/): deb, rpm, apk, Arch, AppImage and Nix status
+- [macOS installers](https://the-vibey-project.github.io/clippy-pet/packages/macos/): .dmg, .pkg, .app (macOS 11 or later)
+- [Package managers](https://the-vibey-project.github.io/clippy-pet/packages/managers/): honest status board for Homebrew, AUR, Flatpak and others
+- [Verify downloads](https://the-vibey-project.github.io/clippy-pet/packages/verify/): SHA256SUMS, cosign, and attestation verification commands
+- [The pet contract](https://the-vibey-project.github.io/clippy-pet/how-it-works/contract/): v2 atlas geometry (8 columns × 11 rows of 192×208 cells) and v1 versus v2
+- [QA evidence](https://the-vibey-project.github.io/clippy-pet/how-it-works/qa/): validator, the original blind look-direction QA (11 of 14 pairs clean, warnings published), semantic review, and a 2026-09 blind recheck after four look frames were retouched (correct judgements on those frames rose from 10 of 16 to 13 of 16)
+- [Make your own pet](https://the-vibey-project.github.io/clippy-pet/make/): building a custom Codex or ChatGPT pet from frames with the same pipeline
+- [Designing a tiny variant](https://the-vibey-project.github.io/clippy-pet/make/tiny-variant/): which cues survive at 32 px, and why a small variant keeps the 192×208 cells but draws a bolder character
 
 ## Contributing
 
-- [Contributing guide](https://adammatthewsteinberger.github.io/clippy-pet/community/contributing/): setup, GitFlow branches (`develop` is the default), pull request checklist, writing style
+- [Contributing guide](https://the-vibey-project.github.io/clippy-pet/community/contributing/): setup, GitFlow branches (`develop` is the default), pull request checklist, writing style
 - [AGENTS.md](https://github.com/adammatthewsteinberger/clippy-pet/blob/develop/AGENTS.md): instructions for AI coding agents working in the repository, including hard invariants
-- [Roadmap](https://adammatthewsteinberger.github.io/clippy-pet/project/roadmap/): what is done, next, and waiting on accounts or reviews
+- [Roadmap](https://the-vibey-project.github.io/clippy-pet/project/roadmap/): what is done, next, and waiting on accounts or reviews
 - [Good first issues](https://github.com/adammatthewsteinberger/clippy-pet/labels/good%20first%20issue): starter tasks
 
 ## Maintainer
 
-- [About the maintainer](https://adammatthewsteinberger.github.io/clippy-pet/project/author/): Adam Matthew Steinberger, Staff Software Engineer in Greenville, SC (US remote). Builds AI platforms, identity governance and release pipelines for regulated teams; maintains vibey, an open-source conductor for AI coding agents (https://github.com/the-vibey-project/vibey). Works with, in order: FOSS developers, freelancers, universities and academia, governments and militaries, non-profit orgs, industry teams.
+- [About the maintainer](https://the-vibey-project.github.io/clippy-pet/project/author/): Adam Matthew Steinberger, Staff Software Engineer in Greenville, SC (US remote). Builds AI platforms, identity governance and release pipelines for regulated teams; maintains vibey, an open-source conductor for AI coding agents (https://github.com/the-vibey-project/vibey). Works with, in order: FOSS developers, freelancers, universities and academia, governments and militaries, non-profit orgs, industry teams.
 - [Fixed-scope engagements](https://github.com/adammatthewsteinberger/resume/blob/HEAD/SERVICES.md): AI codebase and security review; production RAG chatbot in 30 days; LLM cost and policy gateway; Okta and Entra ID governance fixes; SOC 2 and OWASP LLM Top 10 readiness for an AI feature. Each starts from a written intake with a fixed scope, price and acceptance checklist. Separate from Clippy Pet, whose support stays public and free.
 - [Résumé](https://github.com/adammatthewsteinberger/resume): Markdown, PDF, JSON Resume and schema.org JSON-LD versions.
 
 ## Optional
 
-- [Shipping two files like they matter](https://adammatthewsteinberger.github.io/clippy-pet/blog/shipping-two-files-like-they-matter/): the release pipeline, one guarantee at a time, and how to reuse it
-- [Why a paperclip, why now](https://adammatthewsteinberger.github.io/clippy-pet/blog/why-a-paperclip-why-now/): the project's motivation and design principles
-- [License and notice](https://adammatthewsteinberger.github.io/clippy-pet/project/license/): MIT terms and trademark notice
-- [Cite this project](https://adammatthewsteinberger.github.io/clippy-pet/project/citation/): CITATION.cff metadata
-- [Evidence for every fix](https://adammatthewsteinberger.github.io/clippy-pet/blog/evidence-for-every-fix/): the verification behind the installer, AppImage, Nix and look-frame fixes
-- [Clippy Pet 1.1](https://adammatthewsteinberger.github.io/clippy-pet/blog/clippy-pet-1-1-one-line-install/): the 1.1 release and one-line install
-- [Changelog](https://adammatthewsteinberger.github.io/clippy-pet/project/changelog/) and [packaging notes](https://adammatthewsteinberger.github.io/clippy-pet/project/packaging/): release history and pipeline
-- [Support](https://adammatthewsteinberger.github.io/clippy-pet/community/support/): where to ask for help
+- [Shipping two files like they matter](https://the-vibey-project.github.io/clippy-pet/blog/shipping-two-files-like-they-matter/): the release pipeline, one guarantee at a time, and how to reuse it
+- [Why a paperclip, why now](https://the-vibey-project.github.io/clippy-pet/blog/why-a-paperclip-why-now/): the project's motivation and design principles
+- [License and notice](https://the-vibey-project.github.io/clippy-pet/project/license/): MIT terms and trademark notice
+- [Cite this project](https://the-vibey-project.github.io/clippy-pet/project/citation/): CITATION.cff metadata
+- [Evidence for every fix](https://the-vibey-project.github.io/clippy-pet/blog/evidence-for-every-fix/): the verification behind the installer, AppImage, Nix and look-frame fixes
+- [Clippy Pet 1.1](https://the-vibey-project.github.io/clippy-pet/blog/clippy-pet-1-1-one-line-install/): the 1.1 release and one-line install
+- [Changelog](https://the-vibey-project.github.io/clippy-pet/project/changelog/) and [packaging notes](https://the-vibey-project.github.io/clippy-pet/project/packaging/): release history and pipeline
+- [Support](https://the-vibey-project.github.io/clippy-pet/community/support/): where to ask for help
 - [Source repository](https://github.com/adammatthewsteinberger/clippy-pet): code, issues, discussions, releases

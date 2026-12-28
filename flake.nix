@@ -71,7 +71,7 @@
               ''${CODEX_HOME:-$HOME/.codex}/pets/clippy-pet/. It is not affiliated
               with or endorsed by Microsoft or OpenAI.
             '';
-            homepage = "https://adammatthewsteinberger.github.io/clippy-pet/";
+            homepage = "https://the-vibey-project.github.io/clippy-pet/";
             changelog = "https://github.com/adammatthewsteinberger/clippy-pet/blob/main/CHANGELOG.md";
             license = lib.licenses.mit;
             mainProgram = "clippy-pet";

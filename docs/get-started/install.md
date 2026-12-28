@@ -10,7 +10,7 @@ description: Install Clippy Pet with one command on macOS, Linux, or any Unix-li
 ## The one-liner (any Unix-like system)
 
 ```sh
-curl -fsSL https://adammatthewsteinberger.github.io/clippy-pet/install.sh | sh
+curl -fsSL https://the-vibey-project.github.io/clippy-pet/install.sh | sh
 ```
 
 What it does, in order: resolves the latest release, downloads the small runtime tarball and its `SHA256SUMS`, verifies the checksum, and runs `clippy-pet install`. It never needs `sudo`, never touches anything outside `~/.codex/pets/clippy-pet/`, and prints what it did. [Read the script](../packages/curl.md) before you run it if you like; we do.
@@ -19,13 +19,13 @@ What it does, in order: resolves the latest release, downloads the small runtime
 
     ```sh
     # symlink instead of copy (auto-updates if you keep the extracted tarball around)
-    curl -fsSL https://adammatthewsteinberger.github.io/clippy-pet/install.sh | sh -s -- --link
+    curl -fsSL https://the-vibey-project.github.io/clippy-pet/install.sh | sh -s -- --link
 
     # pin a version
-    CLIPPY_PET_VERSION=v1.1.0 sh -c "$(curl -fsSL https://adammatthewsteinberger.github.io/clippy-pet/install.sh)"
+    CLIPPY_PET_VERSION=v1.1.0 sh -c "$(curl -fsSL https://the-vibey-project.github.io/clippy-pet/install.sh)"
 
     # respect an unusual Codex home
-    curl -fsSL https://adammatthewsteinberger.github.io/clippy-pet/install.sh | sh -s -- --codex-home ~/.config/codex
+    curl -fsSL https://the-vibey-project.github.io/clippy-pet/install.sh | sh -s -- --codex-home ~/.config/codex
     ```
 
 ## Prefer a native installer?

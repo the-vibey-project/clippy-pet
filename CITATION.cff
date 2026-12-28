@@ -11,7 +11,7 @@ version: 1.1.0
 date-released: 2026-08-17
 repository-code: "https://github.com/adammatthewsteinberger/clippy-pet"
 repository-artifact: "https://github.com/adammatthewsteinberger/clippy-pet/releases"
-url: "https://adammatthewsteinberger.github.io/clippy-pet/"
+url: "https://the-vibey-project.github.io/clippy-pet/"
 abstract: >-
   An unofficial, open-source animated paperclip pet for the ChatGPT desktop app
   and Codex CLI, implementing the v2 pet format: a JSON manifest and a

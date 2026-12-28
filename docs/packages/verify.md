@@ -48,7 +48,7 @@ Repository signing keys for the <span class="cp-chip cp-chip--planned">planned</
 
 | Key | Use | Where |
 |---|---|---|
-| RSA-4096 OpenPGP, fingerprint `49B2 46A2 9CD4 0801 4D5C 1EEE 57F1 8C00 88A5 8920`, expires 2028-08 | apt `InRelease`, rpm signatures | [`packaging/keys/clippy-pet-signing.gpg.asc`](https://github.com/adammatthewsteinberger/clippy-pet/blob/main/packaging/keys/clippy-pet-signing.gpg.asc), also served at [`/keys/`](https://adammatthewsteinberger.github.io/clippy-pet/keys/) on this site |
+| RSA-4096 OpenPGP, fingerprint `49B2 46A2 9CD4 0801 4D5C 1EEE 57F1 8C00 88A5 8920`, expires 2028-08 | apt `InRelease`, rpm signatures | [`packaging/keys/clippy-pet-signing.gpg.asc`](https://github.com/adammatthewsteinberger/clippy-pet/blob/main/packaging/keys/clippy-pet-signing.gpg.asc), also served at [`/keys/`](https://the-vibey-project.github.io/clippy-pet/keys/) on this site |
 | RSA apk key `adam@matthewsteinberger.com-6a834891` | Alpine `.apk` and repo index | [`packaging/keys/clippy-pet-signing.apk.rsa.pub`](https://github.com/adammatthewsteinberger/clippy-pet/blob/main/packaging/keys/clippy-pet-signing.apk.rsa.pub) |
 
 Private keys live only in the release workflow's secrets and in the maintainer's offline backup; they are never in the repository.
