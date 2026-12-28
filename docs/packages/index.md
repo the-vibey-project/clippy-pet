@@ -15,7 +15,7 @@ Clippy Pet ships as **one payload wrapped many ways**: the same two files, the s
 
 | How | Command / file | Status |
 |---|---|---|
-| One-line install | `curl -fsSL https://adammatthewsteinberger.github.io/clippy-pet/install.sh` piped to `sh` | <span class="cp-chip cp-chip--live">live</span> |
+| One-line install | `curl -fsSL https://the-vibey-project.github.io/clippy-pet/install.sh` piped to `sh` | <span class="cp-chip cp-chip--live">live</span> |
 | From a checkout | `./scripts/install.sh` | <span class="cp-chip cp-chip--live">live</span> |
 | Runtime tarballs | `clippy-pet-<v>.tar.gz` / `.tgz` / `.tar.bz2` / `.tar.xz` / `.zip` | <span class="cp-chip cp-chip--release">on each release</span> |
 | macOS disk image | `Clippy-Pet-<v>.dmg` (contains the `.app` and `.pkg`) | <span class="cp-chip cp-chip--release">on each release</span> |

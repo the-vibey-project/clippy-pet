@@ -6,7 +6,7 @@
 #
 # As a standalone bootstrap (e.g. served from GitHub Pages), it downloads the
 # latest (or a pinned) release tarball, verifies its checksum, and installs:
-#   curl -fsSL https://adammatthewsteinberger.github.io/clippy-pet/install.sh | sh
+#   curl -fsSL https://the-vibey-project.github.io/clippy-pet/install.sh | sh
 #
 # Any arguments are forwarded to `clippy-pet install`, e.g.:
 #   curl -fsSL .../install.sh | sh -s -- --link
@@ -128,7 +128,7 @@ verify_checksum() {
         echo "error: cannot verify $file: neither sha256sum nor shasum is installed" >&2
         echo "  Install one of them (coreutils or perl provides it) and re-run," >&2
         echo "  or re-run with --skip-verify to install without verification:" >&2
-        echo "    curl -fsSL https://adammatthewsteinberger.github.io/clippy-pet/install.sh | sh -s -- --skip-verify" >&2
+        echo "    curl -fsSL https://the-vibey-project.github.io/clippy-pet/install.sh | sh -s -- --skip-verify" >&2
         exit 1
     fi
     if [ "$expected" != "$actual" ]; then

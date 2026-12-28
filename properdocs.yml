@@ -1,5 +1,5 @@
 site_name: Clippy Pet
-site_url: https://adammatthewsteinberger.github.io/clippy-pet/
+site_url: https://the-vibey-project.github.io/clippy-pet/
 site_description: >-
   An unofficial animated paperclip pet for the ChatGPT desktop app and Codex CLI.
   Nine animation states, sixteen look directions, one-line install on every Unix.
@@ -8,8 +8,8 @@ repo_url: https://github.com/adammatthewsteinberger/clippy-pet
 repo_name: adammatthewsteinberger/clippy-pet
 edit_uri: edit/develop/docs/
 copyright: >-
-  Copyright &copy; 2026 <a href="https://adammatthewsteinberger.github.io/clippy-pet/project/author/">Adam Matthew Steinberger</a>
-  &middot; <a href="https://adammatthewsteinberger.github.io/clippy-pet/project/license/">MIT License</a>
+  Copyright &copy; 2026 <a href="https://the-vibey-project.github.io/clippy-pet/project/author/">Adam Matthew Steinberger</a>
+  &middot; <a href="https://the-vibey-project.github.io/clippy-pet/project/license/">MIT License</a>
   &middot; Unofficial: not affiliated with or endorsed by Microsoft or OpenAI
 
 docs_dir: docs

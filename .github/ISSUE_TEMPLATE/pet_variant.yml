@@ -7,7 +7,7 @@ body:
     attributes:
       value: |
         📎 It looks like you've been drawing. Attach a GIF or contact sheet so reviewers can see it in motion.
-        Read [Submit a variant](https://adammatthewsteinberger.github.io/clippy-pet/make/submit/) first; the geometry rules there are non-negotiable.
+        Read [Submit a variant](https://the-vibey-project.github.io/clippy-pet/make/submit/) first; the geometry rules there are non-negotiable.
   - type: dropdown
     id: kind
     attributes:

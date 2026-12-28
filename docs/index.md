@@ -14,7 +14,7 @@ hide:
 <p class="cp-tagline">Would you like a paperclip to watch? Clippy Pet is an <strong>unofficial</strong>, open-source animated pet for the <strong>ChatGPT desktop app</strong> and the <strong>Codex CLI</strong>. It idles, waves, runs, jumps, fails gracefully, waits patiently, and follows your cursor through sixteen look directions.</p>
 
 ```sh
-curl -fsSL https://adammatthewsteinberger.github.io/clippy-pet/install.sh | sh
+curl -fsSL https://the-vibey-project.github.io/clippy-pet/install.sh | sh
 ```
 
 <div class="cp-cta" markdown>

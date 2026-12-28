@@ -14,7 +14,7 @@ CLI="$HERE/usr/bin/clippy-pet"
 refuse() {
     printf 'clippy-pet (AppImage): %s\n' "$1" >&2
     printf 'Use a .deb/.rpm/.apk/Arch package or the tarball for that; see\n' >&2
-    printf 'https://adammatthewsteinberger.github.io/clippy-pet/packages/linux/\n' >&2
+    printf 'https://the-vibey-project.github.io/clippy-pet/packages/linux/\n' >&2
     exit 2
 }
 
