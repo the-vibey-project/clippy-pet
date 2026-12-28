@@ -15,7 +15,7 @@ Clippy Pet started as two files in a repository and a ten-line script that copie
 ## The one-liner
 
 ```sh
-curl -fsSL https://adammatthewsteinberger.github.io/clippy-pet/install.sh | sh
+curl -fsSL https://the-vibey-project.github.io/clippy-pet/install.sh | sh
 ```
 
 `install.sh` resolves the latest GitHub Release, downloads a 1.5 MB runtime tarball plus `SHA256SUMS`, verifies the checksum, and runs the bundled `clippy-pet install`. No `sudo`, no writes outside a temp dir and the pet directory, and the whole script is [readable in a minute](../../packages/curl.md). It also works offline from a checkout.

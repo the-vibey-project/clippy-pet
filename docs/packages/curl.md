@@ -8,7 +8,7 @@ description: What Clippy Pet's install.sh does line by line, how to pin versions
 <div class="cp-bubble">It looks like you're about to pipe curl into sh. Here's exactly what you'd be running.</div>
 
 ```sh
-curl -fsSL https://adammatthewsteinberger.github.io/clippy-pet/install.sh | sh
+curl -fsSL https://the-vibey-project.github.io/clippy-pet/install.sh | sh
 ```
 
 ## What the script does
@@ -46,7 +46,7 @@ It never uses `sudo`, never writes outside the temp dir and `${CODEX_HOME:-$HOME
     Some minimal containers and embedded systems ship without either checksum tool. The installer then exits with an error that names both, because installing a download it can't check is the wrong default. Installing coreutils (for `sha256sum`) or perl (for `shasum`) is the better fix. If you understand the trade-off and want to proceed anyway:
 
     ```sh
-    curl -fsSL https://adammatthewsteinberger.github.io/clippy-pet/install.sh | sh -s -- --skip-verify
+    curl -fsSL https://the-vibey-project.github.io/clippy-pet/install.sh | sh -s -- --skip-verify
     ```
 
     `--skip-verify` is consumed by `install.sh` and never forwarded to `clippy-pet`. It only applies when no checksum tool exists: if one is installed, the tarball is always verified and a mismatch always aborts, flag or no flag.

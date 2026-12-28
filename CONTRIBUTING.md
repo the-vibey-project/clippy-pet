@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping improve Clippy Pet. Whether it's a better eyebrow at 292.5°, a package recipe for your distro, or a typo in the docs, it's welcome. This file is the short version; the [documentation site](https://adammatthewsteinberger.github.io/clippy-pet/community/contributing/) renders it with more context.
+Thanks for helping improve Clippy Pet. Whether it's a better eyebrow at 292.5°, a package recipe for your distro, or a typo in the docs, it's welcome. This file is the short version; the [documentation site](https://the-vibey-project.github.io/clippy-pet/community/contributing/) renders it with more context.
 
 ## Setup
 
@@ -62,6 +62,6 @@ Clippy Pet's documentation is deliberately playful (the pet talks in speech bubb
 
 ## Submitting a pet variant
 
-See <https://adammatthewsteinberger.github.io/clippy-pet/make/submit/>. Short version: open the variant issue with a GIF, keep the geometry, run the validator, include before/after evidence, regenerate `SHA256SUMS`, and confirm you can license every pixel under MIT.
+See <https://the-vibey-project.github.io/clippy-pet/make/submit/>. Short version: open the variant issue with a GIF, keep the geometry, run the validator, include before/after evidence, regenerate `SHA256SUMS`, and confirm you can license every pixel under MIT.
 
 By submitting a contribution, you certify that you have the right to provide it under the MIT License. See `NOTICE.md` for limitations concerning third-party rights and trademarks.

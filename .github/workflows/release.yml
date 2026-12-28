@@ -130,10 +130,10 @@ jobs:
             echo "📎 *It looks like you're installing a paperclip.*"
             echo
             echo '```sh'
-            echo 'curl -fsSL https://adammatthewsteinberger.github.io/clippy-pet/install.sh | sh'
+            echo 'curl -fsSL https://the-vibey-project.github.io/clippy-pet/install.sh | sh'
             echo '```'
             echo
-            echo "macOS: open \`Clippy-Pet-$version.dmg\`. Linux: install the \`.deb\` / \`.rpm\` / \`.apk\` / \`.pkg.tar.zst\` below, then run \`clippy-pet install\`, or run the \`.AppImage\` for your architecture. ChatGPT web: upload \`spritesheet-v1.webp\`. Full guide: https://adammatthewsteinberger.github.io/clippy-pet/get-started/install/"
+            echo "macOS: open \`Clippy-Pet-$version.dmg\`. Linux: install the \`.deb\` / \`.rpm\` / \`.apk\` / \`.pkg.tar.zst\` below, then run \`clippy-pet install\`, or run the \`.AppImage\` for your architecture. ChatGPT web: upload \`spritesheet-v1.webp\`. Full guide: https://the-vibey-project.github.io/clippy-pet/get-started/install/"
             echo
             echo "## Changes"
             echo
@@ -145,7 +145,7 @@ jobs:
             echo "## Verify"
             echo
             # shellcheck disable=SC2016
-            echo 'Every asset is listed in `SHA256SUMS`, which is signed with cosign (`SHA256SUMS.sigstore.json`) and attested via GitHub artifact attestations. See https://adammatthewsteinberger.github.io/clippy-pet/packages/verify/'
+            echo 'Every asset is listed in `SHA256SUMS`, which is signed with cosign (`SHA256SUMS.sigstore.json`) and attested via GitHub artifact attestations. See https://the-vibey-project.github.io/clippy-pet/packages/verify/'
             echo
             echo "_Clippy Pet is unofficial and not affiliated with or endorsed by Microsoft or OpenAI. See NOTICE.md._"
           } > notes.md

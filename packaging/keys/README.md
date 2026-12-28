@@ -1,7 +1,7 @@
 # Package signing keys
 
 Public keys used to sign Clippy Pet releases. Import the one relevant to
-your package manager; see [Verify downloads](https://adammatthewsteinberger.github.io/clippy-pet/packages/verify/)
+your package manager; see [Verify downloads](https://the-vibey-project.github.io/clippy-pet/packages/verify/)
 for how each repository uses them.
 
 | File | Used for | Fingerprint / identity |
@@ -12,7 +12,7 @@ for how each repository uses them.
 Import the GPG key:
 
 ```sh
-curl -fsSL https://adammatthewsteinberger.github.io/clippy-pet/keys/clippy-pet-signing.gpg.asc \
+curl -fsSL https://the-vibey-project.github.io/clippy-pet/keys/clippy-pet-signing.gpg.asc \
   | gpg --dearmor | sudo tee /etc/apt/keyrings/clippy-pet.gpg > /dev/null
 ```
 

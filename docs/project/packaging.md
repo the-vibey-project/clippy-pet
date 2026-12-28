@@ -33,7 +33,7 @@ scripts/install.sh                bootstrap; published as /install.sh on Pages
 scripts/build-v1-spritesheet.py   v1 crop for web upload
 ```
 
-Identifiers: package/CLI/repo `clippy-pet`; reverse-DNS app id `io.github.adammatthewsteinberger.clippy_pet` (underscore, since the scheme can't take both dots and hyphens; `.installer` / `.pkg` suffixes for the two macOS bundles); data dir `<prefix>/share/clippy-pet/`; Homebrew tap `adammatthewsteinberger/homebrew-tap`; Pages `https://adammatthewsteinberger.github.io/clippy-pet/`.
+Identifiers: package/CLI/repo `clippy-pet`; reverse-DNS app id `io.github.adammatthewsteinberger.clippy_pet` (underscore, since the scheme can't take both dots and hyphens; `.installer` / `.pkg` suffixes for the two macOS bundles); data dir `<prefix>/share/clippy-pet/`; Homebrew tap `adammatthewsteinberger/homebrew-tap`; Pages `https://the-vibey-project.github.io/clippy-pet/`.
 
 ## Design constraints worth remembering
 
