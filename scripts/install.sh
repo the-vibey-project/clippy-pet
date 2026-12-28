@@ -16,7 +16,7 @@
 # anyway; it is consumed here and never forwarded.
 set -eu
 
-REPO=adammatthewsteinberger/clippy-pet
+REPO=the-vibey-project/clippy-pet
 skip_verify=0
 
 main() {
